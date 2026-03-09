@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MBTI Story Quest</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="gradient-mesh grain">
+    <!-- SECTION: App Shell -->
+    <div class="floating-shape floating-shape--one"></div>
+    <div class="floating-shape floating-shape--two"></div>
+
+    <main class="app-shell" aria-label="MBTI Story Game">
+      <!-- SECTION: Header -->
+      <header class="app-header">
+        <div class="app-header__title-block">
+          <h1 class="app-title">MBTI Story Quest</h1>
+          <p class="app-subtitle">
+            Step into everyday moments, choose what you would actually do, and watch your
+            personality pattern emerge.
+          </p>
+          <div class="accent-line" aria-hidden="true"></div>
+        </div>
+        <section class="app-header__meta" aria-label="Progress and overview">
+          <div class="meta-pill">
+            <span class="meta-label">Format</span>
+            <span class="meta-value">Interactive story · 18 choices</span>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-label">Focus</span>
+            <span class="meta-value">Self-understanding & empathy</span>
+          </div>
+        </section>
+      </header>
+
+      <!-- SECTION: Game Layout -->
+      <section class="game-layout">
+        <!-- Left: Story + Choices -->
+        <section class="story-panel shadow-soft gradient-border" aria-label="Story panel">
+          <div class="story-panel__top">
+            <div class="progress-bar" aria-label="Question progress">
+              <div class="progress-bar__track">
+                <div class="progress-bar__fill" id="progressFill"></div>
+              </div>
+              <p class="progress-bar__text">
+                <span id="questionIndex">1</span>
+                <span class="muted">/</span>
+                <span id="questionTotal">18</span>
+              </p>
+            </div>
+
+            <div class="story-context" id="storyContext">
+              <!-- Populated by JS: brief scene context (e.g., Work • Team project) -->
+            </div>
+
+            <h2 class="story-title" id="storyTitle">Loading your first scenario…</h2>
+            <p class="story-body" id="storyBody">
+              You’re about to step into a series of small, familiar moments from daily life. With
+              each one, don’t pick the answer you think you <strong>should</strong> choose—pick the
+              one that feels most like what you’d honestly do.
+            </p>
+          </div>
+
+          <div class="choices" id="choicesContainer" aria-label="Possible actions">
+            <!-- Choice buttons injected here -->
+          </div>
+
+          <footer class="story-footer">
+            <button class="btn btn-secondary" id="restartIntro" type="button">
+              Restart
+            </button>
+            <button class="btn btn-primary" id="startGame" type="button">
+              Begin your story
+            </button>
+          </footer>
+        </section>
+
+        <!-- Right: Trait tracker & guidance -->
+        <aside class="insight-panel shadow-soft" aria-label="Trait tracker and insights">
+          <section class="insight-section">
+            <h2 class="insight-heading">Your emerging pattern</h2>
+            <p class="insight-intro">
+              As you choose, we’re quietly tracking four pairs of preferences. There are no right
+              answers—only patterns that can help language how you tend to move through the world.
+            </p>
+
+            <div class="trait-grid" aria-label="MBTI axes tracker">
+              <article class="trait-axis" aria-label="Energy: Extraversion vs Introversion">
+                <header class="trait-axis__header">
+                  <p class="trait-axis__label">Energy</p>
+                  <p class="trait-axis__codes">E ↔ I</p>
+                </header>
+                <p class="trait-axis__names">Extraversion · Introversion</p>
+                <div class="trait-axis__bar" aria-hidden="true">
+                  <div class="trait-axis__fill" id="axisEI"></div>
+                </div>
+                <p class="trait-axis__hint" id="axisEIHints">
+                  Notice whether you recharge more through interaction or through solitude.
+                </p>
+              </article>
+
+              <article class="trait-axis" aria-label="Information: Sensing vs Intuition">
+                <header class="trait-axis__header">
+                  <p class="trait-axis__label">Information</p>
+                  <p class="trait-axis__codes">S ↔ N</p>
+                </header>
+                <p class="trait-axis__names">Sensing · Intuition</p>
+                <div class="trait-axis__bar" aria-hidden="true">
+                  <div class="trait-axis__fill" id="axisSN"></div>
+                </div>
+                <p class="trait-axis__hint" id="axisSNHints">
+                  Do you lean on concrete details, or look first for patterns and possibilities?
+                </p>
+              </article>
+
+              <article class="trait-axis" aria-label="Decisions: Thinking vs Feeling">
+                <header class="trait-axis__header">
+                  <p class="trait-axis__label">Decisions</p>
+                  <p class="trait-axis__codes">T ↔ F</p>
+                </header>
+                <p class="trait-axis__names">Thinking · Feeling</p>
+                <div class="trait-axis__bar" aria-hidden="true">
+                  <div class="trait-axis__fill" id="axisTF"></div>
+                </div>
+                <p class="trait-axis__hint" id="axisTFHints">
+                  Watch whether you prioritize logic and principles or people and values.
+                </p>
+              </article>
+
+              <article class="trait-axis" aria-label="Lifestyle: Judging vs Perceiving">
+                <header class="trait-axis__header">
+                  <p class="trait-axis__label">Lifestyle</p>
+                  <p class="trait-axis__codes">J ↔ P</p>
+                </header>
+                <p class="trait-axis__names">Judging · Perceiving</p>
+                <div class="trait-axis__bar" aria-hidden="true">
+                  <div class="trait-axis__fill" id="axisJP"></div>
+                </div>
+                <p class="trait-axis__hint" id="axisJPHints">
+                  Do you relax when things are decided, or when options stay open?
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section class="insight-section insight-section--reflection">
+            <h2 class="insight-heading">Reflection prompt</h2>
+            <p class="reflection-text" id="reflectionPrompt">
+              After a few scenarios, pause and notice: are your choices more about comfort, values,
+              efficiency, or harmony? There is wisdom in each.
+            </p>
+          </section>
+
+          <section class="insight-section insight-section--footer" aria-label="Accessibility note">
+            <p class="insight-note">
+              This game is a starting point, not a diagnosis. Personalities are flexible, and context
+              matters.
+            </p>
+          </section>
+        </aside>
+      </section>
+
+      <!-- SECTION: Results Modal -->
+      <section class="results-layer" id="resultsLayer" aria-hidden="true">
+        <div class="results-modal shadow-dramatic gradient-border" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+          <button class="results-modal__close" id="closeResults" type="button" aria-label="Close results">
+            ✕
+          </button>
+
+          <header class="results-header">
+            <p class="results-label">Your story so far suggests…</p>
+            <h2 class="results-title" id="resultsTitle">INTJ – The Strategic Visionary</h2>
+            <p class="results-type-code" id="resultsCode">(Introversion · Intuition · Thinking · Judging)</p>
+          </header>
+
+          <section class="results-grid">
+            <article class="results-card">
+              <h3 class="results-card__heading">How you tend to operate</h3>
+              <p class="results-text" id="resultsOperate">
+                You look for patterns beneath the surface and like to have a long‑range plan. You
+                may come across as reserved at first, but your mind is usually running several ideas
+                ahead.
+              </p>
+            </article>
+
+            <article class="results-card">
+              <h3 class="results-card__heading">Strengths</h3>
+              <ul class="results-list" id="resultsStrengths">
+                <li>Example strength one</li>
+                <li>Example strength two</li>
+              </ul>
+            </article>
+
+            <article class="results-card">
+              <h3 class="results-card__heading">Possible blind spots</h3>
+              <ul class="results-list" id="resultsWeaknesses">
+                <li>Example blind spot one</li>
+                <li>Example blind spot two</li>
+              </ul>
+            </article>
+
+            <article class="results-card results-card--opposites">
+              <h3 class="results-card__heading">Getting along with your opposite</h3>
+              <p class="results-opposite" id="resultsOppositeType">Often opposite of INTJ: ESFP</p>
+              <ul class="results-list" id="resultsOppositeTips">
+                <li>Example tip about understanding your opposite.</li>
+              </ul>
+            </article>
+          </section>
+
+          <footer class="results-footer">
+            <button class="btn btn-secondary" id="resultsRestart" type="button">
+              Play again with new eyes
+            </button>
+            <button class="btn btn-ghost" id="resultsCloseSecondary" type="button">
+              Keep reflecting on this type
+            </button>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
